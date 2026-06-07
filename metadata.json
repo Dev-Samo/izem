@@ -1,0 +1,6 @@
+{
+  "name": "TOONHUB Carousel",
+  "description": "Full-viewport character-figurine carousel featuring interactive 3D shapes with rich visual feedback, smooth role transitions, and custom typography.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

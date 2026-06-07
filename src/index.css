@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Anton', sans-serif;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+}
+
+/* Background Glowing Mesh Blobs Animations */
+@keyframes blob-drift-1 {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@keyframes blob-drift-2 {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(-40px, 30px) scale(0.9); }
+  66% { transform: translate(30px, -40px) scale(1.15); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@keyframes blob-drift-3 {
+  0% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(25px, 25px) scale(1.05); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.ambient-blob-1 {
+  animation: blob-drift-1 25s ease-in-out infinite;
+}
+.ambient-blob-2 {
+  animation: blob-drift-2 30s ease-in-out infinite;
+}
+.ambient-blob-3 {
+  animation: blob-drift-3 20s ease-in-out infinite;
+}
+
+/* Carbonation bubble float keyframes */
+@keyframes float-bubble {
+  0% {
+    transform: translateY(110%) translateX(0) scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-400px) translateX(var(--bubble-drift, 0px)) scale(1.4) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Spark/energy keyframes */
+@keyframes float-spark {
+  0% {
+    transform: translateY(110%) translateX(0) scale(0.4) rotate(45deg);
+    opacity: 0;
+    filter: drop-shadow(0 0 5px currentColor);
+  }
+  15% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px currentColor);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-350px) translateX(var(--bubble-drift, 0px)) scale(1.2) rotate(405deg);
+    opacity: 0;
+  }
+}
+
+/* Leaf/organic keyframes */
+@keyframes float-leaf {
+  0% {
+    transform: translateY(110%) translateX(0) scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-150px) translateX(calc(var(--bubble-drift, 0px) * 0.5 + 15px)) scale(0.8) rotate(180deg);
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-380px) translateX(calc(var(--bubble-drift, 0px) - 20px)) scale(0.6) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Zeros and text shapes */
+@keyframes float-zero {
+  0% {
+    transform: translateY(110%) translateX(0) scale(0.6);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.75;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(-420px) translateX(var(--bubble-drift, 0px)) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.particle-bubble {
+  animation: float-bubble var(--bubble-duration, 5s) ease-in-out infinite;
+}
+
+.particle-spark {
+  animation: float-spark var(--bubble-duration, 4s) cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+.particle-leaf {
+  animation: float-leaf var(--bubble-duration, 6s) ease-in-out infinite;
+}
+
+.particle-zero {
+  animation: float-zero var(--bubble-duration, 5s) ease-in-out infinite;
+}
+
+/* Custom Cursor Trail Styles */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #fff;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+.custom-cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s cubic-bezier(0.25, 1, 0.5, 1), width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Glassmorphism scrollbars inside modal */
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+.modal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+}
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Cart Drawer Slide-in Animation */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Scale-up animation for badges and modals */
+@keyframes scale-up {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-scale-up {
+  animation: scale-up 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Fade-in animation */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
